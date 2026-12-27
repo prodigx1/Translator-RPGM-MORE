@@ -1,0 +1,40 @@
+{
+    "main": {
+        "title-text": "Bem-vindo!",
+        "title-note": "Versão 0.1",
+        "project-load-op": "[1] Carregar Projeto",
+        "project-make-op": "[2] Criar Novo Projeto",
+        "config-edit-op": "[3] Editar configurações"
+    },
+
+
+    "config": {
+        "config-title": "configurações",
+        "config-title-note": "",
+
+        "config-option-default-language-interface": "",
+        "config-option-expection-codes-reader": [],
+        "config-option-exception-name-file": [],
+        "config-option-default-translator-language": ""
+        
+    },
+
+
+    "projects-factory-load": {
+        
+        "project-factory-option-extract-texts": "",
+        "project-factory-option-reeinject-folder": "",
+        "project-factory-option-patch-translator-files": ""
+    }
+
+    "projects-factory-make": {
+        "projects-factory-new-title": "",
+        "projects-factory-new-title-note": "",
+
+        "projects-factory-make-question": "",cmd
+
+        
+        "projects-factory-make-help": ""
+
+    }
+}

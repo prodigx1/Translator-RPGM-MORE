@@ -1,0 +1,19 @@
+{
+    "translator-config": {
+        "auto-translate": 0,
+        "translator-source": "ENG",
+        "translator-for": "PTBR"
+    },
+
+    "extract-options": {
+        "use-temp-folder": 1,
+        
+        "use-range": 0,
+        "range-map-to-extract": [1,99]
+    },
+    
+    "inject-options": {
+        "async": 0
+    }
+    
+}

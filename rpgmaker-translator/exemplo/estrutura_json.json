@@ -1,0 +1,11 @@
+{
+    "arquivo1": {"texts": [
+        {"original-text": "", "translated": , "path": ""},
+        {"original-text": "", "translated": , "path": ""}
+    ]},
+    
+    "arquivo2": {"texts": [
+        {"original-text": "", "translated": , "path": ""},
+        {"original-text": "", "translated": , "path": ""}
+    ]}
+}

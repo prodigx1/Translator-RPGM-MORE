@@ -1,0 +1,14 @@
+{
+    "details":{
+        "project-name": "",
+
+            
+        "extracted-archives-count": 0,
+        "extracted-texts-total": 0
+        },
+
+    "archives": {
+        "extracted-path-files": [],
+        "reinject-path-files": []
+        }
+}

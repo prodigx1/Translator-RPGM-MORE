@@ -1,0 +1,49 @@
+config ={
+    "translator-config": {
+        "auto-translate": 0,
+        "translator-source": "ENG",
+        "translator-for": "PTBR"
+    },
+
+    "extract-options": {
+        "use-temp-folder": 1,
+        
+        "use-range": 0,
+        "range-map-to-extract": [1,99],
+    },
+    
+    "inject-options": {
+        "async": 0
+    };
+    
+};
+
+project_tree = {
+    "projects-info": {
+        "projects-count": 1, //total de projetos existentes.
+        "projects-names": [], // lista de nome de projetos.
+    },
+    
+    "projects-ref":{
+        "RJ001-EXEMPLE": ref, //project info reepresenta a estrutura dentro dele,,
+        "RJ002": ref
+        
+    },
+    
+},
+
+project_info = {
+        "details":{
+            "project-original-name": "" //futuras.
+            "project-oring-path": "", //se existir e possivel  reinjetar as traduções diretamente.
+            
+            "extracted-archives-count": 999,
+            "extracted-archives-texts": 99999
+        }
+        "archives": {
+            "extracted-path-files": [],
+            "reinject-path-files": [],
+        }
+
+    
+}
