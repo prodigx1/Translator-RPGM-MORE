@@ -1,0 +1,12 @@
+!!! AVISO!!! WARNING !!! AVISO !!! WARNING
+PTBR: Todas as atualizações estão sendo feitas por IA, e depois faça revisão humana.
+ENG: All updates are being made by AI and then reviewed by a human.
+
+
+
+Exchanges/Mudanças:
+- config.py — Fixed JSON reading and writing, added directory creation and error handling.
+- extract.py — Fixed text extraction, JSON handling, file paths and export logic.
+- project.py — Fixed project directory management, file movement and JSON creation.
+- code_extractor.py — Improved extraction orchestration, directory validation and project path consistency.
+- project_manager.py — Fixed project creation, game directory validation and translation folder creation.

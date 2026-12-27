@@ -1,43 +1,86 @@
+
 from util.extract import Extract
 from pathlib import Path
-import json
 
-
-extract = Extract()
 
 class CodeExtractor:
 
     def __init__(self, project, config):
-        self.BASE_DIR = Path(__file__).parent.parent
-        self.PROJECTS_FOLDER = self.BASE_DIR / "Works" 
-        self.PROJECT = self.PROJECTS_FOLDER / project
-    
-        self.content = {"archive": {"texts":[]}}
-        self.config = config
+        self.BASE_DIR = Path(__file__).resolve().parent.parent
 
-    def extract_texts(self):
-        extract.verify_exist(self.PROJECT, "Pasta de projetos não existe.")
+        self.PROJECTS_FOLDER = self.BASE_DIR / "projects"
+        self.PROJECT = self.PROJECTS_FOLDER / project
 
         self.TRANSLATIONS_FOLDER = self.PROJECT / "translations"
-        extract.verify_exist(self.TRANSLATIONS_FOLDER, "Pasta de traduções não existente.")
+        self.EXTRACTED_FOLDER = self.PROJECT / "Extracted"
 
-        self.EXTRACTED_FOLDER = self.TRANSLATIONS_FOLDER.parent / "Extracted"
-        self.EXTRACTED_FOLDER.mkdir(exist_ok=True)
+        self.content = {}
+        self.config = config
 
-        extract.open_translator_archive(self.TRANSLATIONS_FOLDER, self.content)
-        extract.make_archives_with_translations(self.EXTRACTED_FOLDER, self.content)
+        self.extract = Extract(config)
 
-        #colocar parte que escreve os arquivos no local certo aqui.
+    def extract_texts(self):
 
+        # Verificar projeto
+        if not self.extract.verify_exist(
+            self.PROJECT,
+            "Pasta de projetos não existe."
+        ):
+            return False
+
+        # Verificar pasta de traduções
+        if not self.extract.verify_exist(
+            self.TRANSLATIONS_FOLDER,
+            "Pasta de traduções não encontrada."
+        ):
+            return False
+
+        # Criar pasta de extração
+        self.EXTRACTED_FOLDER.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        # Limpar dados anteriores
+        self.content.clear()
+
+        # Extrair textos
+        self.extract.open_translator_archive(
+            self.TRANSLATIONS_FOLDER,
+            self.content
+        )
+
+        # Salvar arquivos extraídos
+        self.extract.make_archives_with_translations(
+            self.EXTRACTED_FOLDER,
+            self.content
+        )
 
         return self.content
 
     def reinject_texts(self):
-        self.EXTRACTED_FOLDER = self.PROJECT / "Extracted"
 
-        extract.verify_exist(self.EXTRACTED_FOLDER, "Pasta de arquivos extraidos não encontrado")
+        # Verificar pasta do projeto
+        if not self.extract.verify_exist(
+            self.PROJECT,
+            "Pasta de projetos não existe."
+        ):
+            return False
 
-        
+        # Verificar arquivos extraídos
+        if not self.extract.verify_exist(
+            self.EXTRACTED_FOLDER,
+            "Pasta de arquivos extraídos não encontrada."
+        ):
+            return False
+
+        # TODO:
+        # 1. Ler arquivos extraídos.
+        # 2. Localizar os arquivos originais.
+        # 3. Substituir os parâmetros pelos textos traduzidos.
+        # 4. Salvar os arquivos modificados.
+
+        return True
 
 
 
